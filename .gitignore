@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+.vscode/
+.idea/
+coverage/
+*.swp
+*.swo
+*~
+.angular/
+
+# Firebase Secrets 
+serviceAccountKey.json
+backend/serviceAccountKey.json
+
+# Firebase Logs & Cache
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

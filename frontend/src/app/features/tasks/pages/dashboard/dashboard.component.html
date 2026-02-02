@@ -1,0 +1,26 @@
+<mat-toolbar color="primary" class="navbar">
+    <span>Mis Tareas</span>
+    <span class="spacer"></span>
+    <span class="user-email" *ngIf="user">{{ user.email }}</span>
+    <button mat-icon-button (click)="logout()" title="Cerrar sesión">
+        <mat-icon>logout</mat-icon>
+    </button>
+</mat-toolbar>
+
+<div class="container main-content">
+    <div class="header-section">
+        <h1>{{ editingTask ? 'Editar Tarea' : 'Nueva Tarea' }}</h1>
+        <app-task-form [taskToEdit]="editingTask" (save)="onSaveTask($event)" (cancel)="onCancelEdit()">
+        </app-task-form>
+    </div>
+
+    <div class="tasks-section">
+        <h2>Lista de Tareas</h2>
+        <div *ngIf="loading" class="loading-overlay">
+            Cargando tareas...
+        </div>
+        <app-task-list [tasks]="tasks" (toggle)="onToggleTask($event)" (edit)="onEditTask($event)"
+            (delete)="onDeleteTask($event)">
+        </app-task-list>
+    </div>
+</div>
